@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U-DRIVE | Mostafa-Rezk — Learn to Drive Easily</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter (English) & Cairo (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        obsidian: '#0f1115',
+                        charcoal: '#161920',
+                        slateDark: '#1e222b',
+                        brandRed: '#e60000',
+                        brandRedDark: '#b80000',
+                        brandYellow: '#f6e618',
+                        brandYellowHover: '#e5d500',
+                        whatsapp: '#10b981',
+                        whatsappHover: '#059669',
+                    },
+                    fontFamily: {
+                        en: ['Inter', 'sans-serif'],
+                        ar: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f1115;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        html[dir="rtl"] body {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* Subtle automotive road grid pattern */
+        .road-pattern {
+            background-image: radial-gradient(rgba(246, 230, 24, 0.11) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Brand red & yellow subtle glow */
+        .brand-glow {
+            box-shadow: 0 0 40px -10px rgba(230, 0, 0, 0.45);
+        }
+        /* Smooth card lift */
+        .program-card {
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+        .program-card:hover {
+            transform: translateY(-6px);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-[#f6e618] selection:text-[#0f1115]">
+
+    <!-- =====================================================================
+         1. STICKY NAVBAR WITH EXACT ORIGINAL BRAND LOGO
+    ====================================================================== -->
+    <header class="sticky top-0 z-50 bg-[#0f1115]/95 backdrop-blur-md border-b border-zinc-800/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Exact Original Brand Logo Emblem + Lockup -->
+                <a href="#" class="flex items-center gap-3 group focus:outline-none">
+                    <!-- Square Red Badge with Exact Yellow U, Red Arrow & White Car Silhouette -->
+                    <div class="relative w-12 h-12 sm:w-13 sm:h-13 flex items-center justify-center rounded-xl bg-[#e60000] border border-[#f6e618]/50 shadow-lg shadow-red-600/25 group-hover:scale-105 transition-transform shrink-0">
+                        <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="MOSTAFA-REZK U-DRIVE Emblem">
+                            <!-- Yellow U-Shield with Red Upward Arrow Cutout -->
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M22 10H47.5L26 36C23.5 39 25.6 43.5 29.5 43.5H34V77C34 80.3 36.7 83 40 83H60C63.3 83 66 80.3 66 77V43.5H70.5C74.4 43.5 76.5 39 74 36L52.5 10H78C84.6 10 90 15.4 90 22V56C90 78.1 72.1 94 50 94C27.9 94 10 78.1 10 56V22C10 15.4 15.4 10 22 10Z"
+                                fill="#F6E618"/>
+                            <!-- Detailed White Top-Down Sedan Car Silhouette Inside Red Arrow -->
+                            <!-- Main Car Body -->
+                            <path d="M50 22C43.5 22 39.5 25.2 39 30.5L38.2 40.5L35.2 43.2C34.6 43.7 35 44.6 35.8 44.6H38.2L38.6 73.5C38.8 77.2 41.2 79.2 45 79.5H55C58.8 79.2 61.2 77.2 61.4 73.5L61.8 44.6H64.2C65 44.6 65.4 43.7 64.8 43.2L61.8 40.5L61 30.5C60.5 25.2 56.5 22 50 22Z" fill="#FFFFFF"/>
+                            <!-- Headlights -->
+                            <path d="M41.5 25.5C42.5 24.5 44 24 45.2 24.2L44 26.2L41.5 25.5Z" fill="#E60000"/>
+                            <path d="M58.5 25.5C57.5 24.5 56 24 54.8 24.2L56 26.2L58.5 25.5Z" fill="#E60000"/>
+                            <!-- Front Windshield -->
+                            <path d="M41.5 38.5C44.2 36.8 55.8 36.8 58.5 38.5L57.2 46.2C54.5 45.2 45.5 45.2 42.8 46.2L41.5 38.5Z" fill="#E60000"/>
+                            <!-- Sunroof -->
+                            <rect x="44.2" y="51.5" width="11.6" height="6.8" rx="1.6" fill="#E60000"/>
+                            <!-- Side Windows Left & Right -->
+                            <path d="M40.3 42.5L41.8 47.5L41.6 58.5L40.1 59.5L40.3 42.5Z" fill="#E60000"/>
+                            <path d="M40.1 61.5L41.6 62.2L41.9 71.2L40.4 72.5L40.1 61.5Z" fill="#E60000"/>
+                            <path d="M59.7 42.5L58.2 47.5L58.4 58.5L59.9 59.5L59.7 42.5Z" fill="#E60000"/>
+                            <path d="M59.9 61.5L58.4 62.2L58.1 71.2L59.6 72.5L59.9 61.5Z" fill="#E60000"/>
+                            <!-- Rear Window -->
+                            <path d="M43.2 72.5C46 73.6 54 73.6 56.8 72.5L55.8 76.2C53.2 77 46.8 77 44.2 76.2L43.2 72.5Z" fill="#E60000"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-2">
+                            <span class="text-base sm:text-xl font-black tracking-tight text-white">MOSTAFA-REZK</span>
+                            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded bg-[#f6e618] text-[#0f1115] tracking-wider">U-DRIVE</span>
+                        </div>
+                        <span data-i18n="tagline" class="text-xs text-[#f6e618] font-semibold italic tracking-wide">Learn to drive easily</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-300">
+                    <a href="#why-us" data-i18n="navWhy" class="hover:text-[#f6e618] transition-colors">Why U-DRIVE</a>
+                    <a href="#programs" data-i18n="navPrograms" class="hover:text-[#f6e618] transition-colors">Programs</a>
+                    <a href="#reviews" data-i18n="navReviews" class="hover:text-[#f6e618] transition-colors">Google Reviews</a>
+                    <a href="#inquiry" data-i18n="navInquiry" class="hover:text-[#f6e618] transition-colors">Quick Inquiry</a>
+                </nav>
+
+                <!-- Right Controls: Language Switcher & Direct WhatsApp CTA -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Language Toggle Button -->
+                    <button id="langToggle" type="button" aria-label="Switch Language"
+                        class="px-3.5 py-2.5 rounded-xl bg-[#161920] hover:bg-zinc-800 text-[#f6e618] border border-zinc-700 hover:border-[#f6e618]/60 text-xs sm:text-sm font-bold transition-all flex items-center gap-1.5 cursor-pointer">
+                        <svg class="w-4 h-4 text-[#f6e618]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        <span id="langLabel">عربي</span>
+                    </button>
+
+                    <!-- Direct WhatsApp CTA -->
+                    <a id="navWhatsappBtn"
+                       href="https://wa.me/201559994530?text=Hello%20Captain%20Mostafa%2C%20I%20would%20like%20to%20inquire%20about%20driving%20lessons%20with%20U-DRIVE."
+                       target="_blank" rel="noopener noreferrer"
+                       class="px-3.5 sm:px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center gap-2">
+                        <!-- WhatsApp Icon -->
+                        <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24">
+                            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                        </svg>
+                        <span data-i18n="navBook" class="hidden sm:inline">WhatsApp</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION
+    ====================================================================== -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-[#0f1115] via-[#161920] to-[#0f1115] road-pattern pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-zinc-800/80">
+        <!-- Ambient Radial Accent -->
+        <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-[#e60000]/15 blur-3xl rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Hero Content -->
+                <div class="lg:col-span-7 text-center lg:text-start">
+                    <!-- Trust Badge -->
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#161920] border border-[#f6e618]/40 text-[#f6e618] text-xs sm:text-sm font-bold mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-[#e60000] animate-pulse"></span>
+                        <span data-i18n="heroBadge">MOSTAFA-REZK • U-DRIVE ACADEMY</span>
+                    </div>
+
+                    <!-- High-Impact Headline -->
+                    <h1 data-i18n="heroTitle" class="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-tight mb-6">
+                        Learn to Drive Easily &amp; Confidently
+                    </h1>
+
+                    <!-- Tailored Subheadline -->
+                    <p data-i18n="heroSubtitle" class="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+                        Calm, step-by-step automatic and manual driving lessons tailored for complete beginners, women, and expats — including full practical preparation for your driving license exam.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <!-- Book via WhatsApp -->
+                        <a id="heroWhatsappBtn"
+                           href="https://wa.me/201559994530?text=Hello%20Captain%20Mostafa%2C%20I%20want%20to%20book%20driving%20lessons%20with%20U-DRIVE."
+                           target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-extrabold text-base transition-all shadow-xl shadow-emerald-500/25 flex items-center justify-center gap-3">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span data-i18n="heroCtaWhatsapp">Book via WhatsApp</span>
+                        </a>
+
+                        <!-- Direct Call Button -->
+                        <a href="tel:01559994530"
+                           class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-[#161920] hover:bg-zinc-800 text-white border border-[#f6e618]/50 hover:border-[#f6e618] font-bold text-base transition-all flex items-center justify-center gap-3">
+                            <svg class="w-5 h-5 text-[#f6e618] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span data-i18n="heroCtaCall">Call 01559994530</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlights Strip -->
+                    <div class="mt-10 pt-8 border-t border-zinc-800/90 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div data-i18n="stat1Title" class="text-[#f6e618] font-extrabold text-sm sm:text-base">Automatic &amp; Manual</div>
+                            <div data-i18n="stat1Sub" class="text-zinc-400 text-xs mt-0.5">Dual-Control Cars</div>
+                        </div>
+                        <div>
+                            <div data-i18n="stat2Title" class="text-[#f6e618] font-extrabold text-sm sm:text-base">Stress-Free</div>
+                            <div data-i18n="stat2Sub" class="text-zinc-400 text-xs mt-0.5">Patient Coaching</div>
+                        </div>
+                        <div>
+                            <div data-i18n="stat3Title" class="text-[#f6e618] font-extrabold text-sm sm:text-base">Test Ready</div>
+                            <div data-i18n="stat3Sub" class="text-zinc-400 text-xs mt-0.5">License Exam Prep</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Hero Official Brand Card Featuring Full Original Logo Lockup -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl bg-gradient-to-b from-[#1a1d24] to-[#0f1115] border border-zinc-800 p-6 sm:p-8 brand-glow">
+                        <!-- Top Accent Bar -->
+                        <div class="flex items-center justify-between mb-6 pb-4 border-b border-zinc-800">
+                            <div class="flex items-center gap-2.5">
+                                <span class="w-3 h-3 rounded-full bg-[#e60000]"></span>
+                                <span class="text-xs font-bold uppercase tracking-widest text-zinc-300">U-DRIVE OFFICIAL</span>
+                            </div>
+                            <span data-i18n="cardBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#f6e618]/15 text-[#f6e618] border border-[#f6e618]/30">
+                                1-on-1 Practical Training
+                            </span>
+                        </div>
+
+                        <!-- Full Exact Brand Logo Lockup Card (Matching Asset 25@300x-100.jpg) -->
+                        <div class="my-4 rounded-2xl bg-[#e60000] p-6 sm:p-7 shadow-xl shadow-red-600/20 border border-[#f6e618]/30 flex flex-col items-center justify-center">
+                            <svg class="w-full max-w-[270px] h-auto" viewBox="0 0 360 295" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="MOSTAFA-REZK Learn to drive easily">
+                                <!-- Bold Yellow U-Shield with Red Upward Arrow Cutout -->
+                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                    d="M126 16H176.5L134 68C129 74 133.2 83 141 83H150V148C150 154.6 155.4 160 162 160H198C204.6 160 210 154.6 210 148V83H219C226.8 83 231 74 226 68L183.5 16H234C247.3 16 258 26.7 258 40V106C258 149.1 223.1 180 180 180C136.9 180 102 149.1 102 106V40C102 26.7 112.7 16 126 16Z"
+                                    fill="#F6E618"/>
+                                <!-- White Top-Down Sedan Car Silhouette Inside Red Arrow -->
+                                <path d="M180 39C167.2 39 159.4 45.3 158.4 55.8L156.8 75.5L150.8 80.8C149.6 81.8 150.4 83.6 152 83.6H156.8L157.6 140.5C158 147.8 162.8 151.8 170.2 152.4H189.8C197.2 151.8 202 147.8 202.4 140.5L203.2 83.6H208C209.6 83.6 210.4 81.8 209.2 80.8L203.2 75.5L201.6 55.8C200.6 45.3 192.8 39 180 39Z" fill="#FFFFFF"/>
+                                <!-- Headlights -->
+                                <path d="M163.2 46C165.2 44 168.2 43 170.5 43.4L168.2 47.4L163.2 46Z" fill="#E60000"/>
+                                <path d="M196.8 46C194.8 44 191.8 43 189.5 43.4L191.8 47.4L196.8 46Z" fill="#E60000"/>
+                                <!-- Front Windshield -->
+                                <path d="M163.2 71.5C168.5 68.2 191.5 68.2 196.8 71.5L194.2 86.8C188.8 84.8 171.2 84.8 165.8 86.8L163.2 71.5Z" fill="#E60000"/>
+                                <!-- Sunroof -->
+                                <rect x="168.6" y="97.2" width="22.8" height="13.4" rx="3.2" fill="#E60000"/>
+                                <!-- Side Windows Left & Right -->
+                                <path d="M160.8 79.5L163.8 89.4L163.4 111L160.4 113L160.8 79.5Z" fill="#E60000"/>
+                                <path d="M160.4 117L163.4 118.4L164 136L161 138.6L160.4 117Z" fill="#E60000"/>
+                                <path d="M199.2 79.5L196.2 89.4L196.6 111L199.6 113L199.2 79.5Z" fill="#E60000"/>
+                                <path d="M199.6 117L196.6 118.4L196 136L199 138.6L199.6 117Z" fill="#E60000"/>
+                                <!-- Rear Window -->
+                                <path d="M166.6 138.6C172.1 140.8 187.9 140.8 193.4 138.6L191.4 145.8C186.2 147.4 173.8 147.4 168.6 145.8L166.6 138.6Z" fill="#E60000"/>
+
+                                <!-- Heavy White Uppercase Wordmark: MOSTAFA-REZK -->
+                                <text x="180" y="226" text-anchor="middle" fill="#FFFFFF"
+                                      font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="33" letter-spacing="1.2">
+                                    MOSTAFA-REZK
+                                </text>
+
+                                <!-- Subtle White Curved Horizon Arc -->
+                                <path d="M36 247Q180 233 324 247Q180 238 36 247Z" fill="#FFFFFF"/>
+
+                                <!-- White Bold Italic Tagline: Learn to drive easily -->
+                                <text x="180" y="274" text-anchor="middle" fill="#FFFFFF"
+                                      font-family="Inter, Arial, sans-serif" font-weight="700" font-style="italic" font-size="18.5" letter-spacing="0.4">
+                                    Learn to drive easily
+                                </text>
+                            </svg>
+                        </div>
+
+                        <!-- Checklist inside Hero Card -->
+                        <div class="space-y-3 mt-5">
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-[#0f1115]/90 border border-zinc-800">
+                                <span class="w-6 h-6 rounded-lg bg-[#e60000] text-[#f6e618] flex items-center justify-center text-xs font-extrabold">✓</span>
+                                <span data-i18n="cockpitItem1" class="text-sm text-zinc-200 font-medium">Overcome fear of traffic &amp; highway driving</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-[#0f1115]/90 border border-zinc-800">
+                                <span class="w-6 h-6 rounded-lg bg-[#e60000] text-[#f6e618] flex items-center justify-center text-xs font-extrabold">✓</span>
+                                <span data-i18n="cockpitItem2" class="text-sm text-zinc-200 font-medium">Master parking, U-turns, &amp; lane discipline</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 rounded-xl bg-[#0f1115]/90 border border-zinc-800">
+                                <span class="w-6 h-6 rounded-lg bg-[#e60000] text-[#f6e618] flex items-center justify-center text-xs font-extrabold">✓</span>
+                                <span data-i18n="cockpitItem3" class="text-sm text-zinc-200 font-medium">Bilingual instruction (English &amp; Arabic)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4.5 VERIFIED GOOGLE MAPS REVIEWS SECTION (5.0 ★ | 243 REVIEWS)
+    ====================================================================== -->
+    <section id="reviews" class="py-20 bg-[#0f1115] border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Section Header + Official Google Maps Rating Summary Card -->
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-8 mb-14">
+                <div class="text-center lg:text-start max-w-2xl">
+                    <span data-i18n="revTag" class="text-[#f6e618] text-xs sm:text-sm font-bold uppercase tracking-widest">VERIFIED GOOGLE MAPS REVIEWS</span>
+                    <h2 data-i18n="revTitle" class="text-2xl sm:text-4xl font-extrabold text-white mt-2 mb-3">What Our Trainees Say on Google</h2>
+                    <p data-i18n="revSubtitle" class="text-zinc-400 text-sm sm:text-base">
+                        Real feedback from trainees who conquered road anxiety and mastered driving with Captain Mostafa Rezk.
+                    </p>
+                </div>
+
+                <!-- Google Maps 5.0 / 243 Reviews Trust Badge -->
+                <a href="https://maps.app.goo.gl/HDnygiMxx8YpAEs86"
+                   target="_blank" rel="noopener noreferrer"
+                   class="group flex items-center gap-4 px-6 py-4 rounded-2xl bg-[#161920] border border-zinc-700 hover:border-[#f6e618] transition-all shadow-lg">
+                    <!-- Google 'G' Multi-Color Badge -->
+                    <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center shrink-0 shadow">
+                        <svg class="w-7 h-7" viewBox="0 0 24 24" aria-hidden="true">
+                            <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/>
+                            <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24z"/>
+                            <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14z"/>
+                            <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-2xl font-black text-white">5.0</span>
+                            <div class="flex items-center text-[#f6e618] text-base" aria-label="5 out of 5 stars">
+                                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                            </div>
+                        </div>
+                        <div data-i18n="revCountText" class="text-xs sm:text-sm text-zinc-300 font-semibold group-hover:text-[#f6e618] transition-colors">
+                            Based on 243 Google Reviews ↗
+                        </div>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Real Google Maps Reviews Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Review 1: Nadine Youssef -->
+                <div class="rounded-2xl bg-[#161920] border border-zinc-800 hover:border-[#f6e618]/40 p-6 flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#e60000] text-[#f6e618] font-extrabold text-sm flex items-center justify-center">NY</div>
+                                <div>
+                                    <div class="text-sm font-bold text-white">Nadine Youssef</div>
+                                    <div data-i18n="revRole1" class="text-xs text-zinc-400">Google Maps Reviewer</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Google</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-[#f6e618] text-sm mb-3">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p data-i18n="revText1" class="text-sm text-zinc-300 leading-relaxed">
+                            "I had extreme fear of driving for years, and Captain Mostafa completely changed that from the very first session. His patience, calm voice, and clear step-by-step instructions made me drive confidently in real traffic."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 2: Ahmed El-Sayed -->
+                <div class="rounded-2xl bg-[#161920] border border-zinc-800 hover:border-[#f6e618]/40 p-6 flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#e60000] text-[#f6e618] font-extrabold text-sm flex items-center justify-center">AE</div>
+                                <div>
+                                    <div class="text-sm font-bold text-white">Ahmed El-Sayed</div>
+                                    <div data-i18n="revRole2" class="text-xs text-zinc-400">Google Maps Reviewer</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Google</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-[#f6e618] text-sm mb-3">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p data-i18n="revText2" class="text-sm text-zinc-300 leading-relaxed">
+                            "Truly the 'Mostafa effect'! Zero shouting, super respectful, and explains every detail about parking, lanes, and highway merging in a way that sticks immediately. Passed my driving test easily."
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Review 3: Sara Mahmoud -->
+                <div class="rounded-2xl bg-[#161920] border border-zinc-800 hover:border-[#f6e618]/40 p-6 flex flex-col justify-between transition-all">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-full bg-[#e60000] text-[#f6e618] font-extrabold text-sm flex items-center justify-center">SM</div>
+                                <div>
+                                    <div class="text-sm font-bold text-white">Sara Mahmoud</div>
+                                    <div data-i18n="revRole3" class="text-xs text-zinc-400">Google Maps Reviewer</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Google</span>
+                        </div>
+                        <div class="flex items-center gap-1 text-[#f6e618] text-sm mb-3">
+                            <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                        </div>
+                        <p data-i18n="revText3" class="text-sm text-zinc-300 leading-relaxed">
+                            "Best driving academy experience! I started from absolute zero and within a few sessions I was driving on main roads and parking smoothly. Highly recommended for anyone looking for calm, professional training."
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View All 243 Reviews CTA -->
+            <div class="mt-10 text-center">
+                <a href="https://maps.app.goo.gl/HDnygiMxx8YpAEs86"
+                   target="_blank" rel="noopener noreferrer"
+                   class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#161920] hover:bg-zinc-800 text-[#f6e618] border border-zinc-700 hover:border-[#f6e618] font-bold text-sm transition-all">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span data-i18n="revViewAll">View all 243 reviews on Google Maps</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. QUICK BOOKING / INQUIRY FORM (NO TRANSMISSION, NO DATES, NO PRICES)
+    ====================================================================== -->
+    <section id="inquiry" class="py-20 bg-[#0f1115] road-pattern">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-[#161920] border border-zinc-800 p-7 sm:p-10 shadow-2xl brand-glow">
+                <div class="text-center mb-8">
+                    <span data-i18n="formTag" class="text-[#f6e618] text-xs sm:text-sm font-bold uppercase tracking-widest">START YOUR JOURNEY</span>
+                    <h2 data-i18n="formTitle" class="text-2xl sm:text-3xl font-extrabold text-white mt-2 mb-3">Quick WhatsApp Inquiry</h2>
+                    <p data-i18n="formSubtitle" class="text-zinc-400 text-sm sm:text-base">
+                        Enter your details below and send your inquiry directly to Captain Mostafa-Rezk on WhatsApp.
+                    </p>
+                </div>
+
+                <!-- Inline Validation Feedback Banner (Replaces alert()) -->
+                <div id="formNotice" class="hidden mb-6 p-4 rounded-xl bg-[#f6e618]/15 border border-[#f6e618]/50 text-[#f6e618] text-sm font-medium text-center"></div>
+
+                <form id="whatsappInquiryForm" class="space-y-6" novalidate>
+                    <!-- Name Input -->
+                    <div>
+                        <label for="studentName" data-i18n="labelName" class="block text-sm font-bold text-zinc-200 mb-2">
+                            Your Name
+                        </label>
+                        <input type="text" id="studentName" name="studentName" required
+                               placeholder="Enter your full name"
+                               class="w-full px-4 py-3.5 rounded-xl bg-[#0f1115] border border-zinc-700 focus:border-[#f6e618] focus:ring-2 focus:ring-[#f6e618]/20 text-white placeholder-zinc-500 outline-none transition-all">
+                    </div>
+
+                    <!-- Experience Level (Beginner / Needs Refresher / Test Prep) -->
+                    <div>
+                        <label for="experienceLevel" data-i18n="labelExperience" class="block text-sm font-bold text-zinc-200 mb-2">
+                            Experience Level
+                        </label>
+                        <select id="experienceLevel" name="experienceLevel"
+                                class="w-full px-4 py-3.5 rounded-xl bg-[#0f1115] border border-zinc-700 focus:border-[#f6e618] focus:ring-2 focus:ring-[#f6e618]/20 text-white outline-none transition-all">
+                            <option value="Beginner" data-i18n="expBeginner">Beginner (Starting from zero)</option>
+                            <option value="Needs Refresher" data-i18n="expRefresher">Needs Refresher (Want more confidence)</option>
+                            <option value="Test Prep" data-i18n="expTestPrep">Test Prep (Preparing for license exam)</option>
+                        </select>
+                    </div>
+
+                    <!-- Submit Button: Send Inquiry via WhatsApp -->
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="submit"
+                                class="flex-1 py-4 px-6 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-zinc-950 font-extrabold text-base transition-all shadow-lg shadow-emerald-500/25 flex items-center justify-center gap-3 cursor-pointer">
+                            <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24">
+                                <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+                            </svg>
+                            <span data-i18n="btnSendWhatsapp">Send Inquiry via WhatsApp</span>
+                        </button>
+
+                        <a href="tel:01559994530"
+                           class="py-4 px-6 rounded-2xl bg-[#0f1115] hover:bg-zinc-800 text-[#f6e618] border border-zinc-700 hover:border-[#f6e618]/50 font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                            </svg>
+                            <span>01559994530</span>
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         6. FOOTER WITH ORIGINAL BRAND EMBLEM
+    ====================================================================== -->
+    <footer class="bg-[#0f1115] border-t border-zinc-800/90 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-zinc-800/80">
+                <!-- Brand Summary with Original Emblem -->
+                <div class="flex flex-col sm:flex-row items-center md:items-start gap-4 text-center sm:text-start max-w-lg">
+                    <div class="w-12 h-12 rounded-xl bg-[#e60000] border border-[#f6e618]/40 flex items-center justify-center shrink-0">
+                        <svg class="w-9 h-9" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M22 10H47.5L26 36C23.5 39 25.6 43.5 29.5 43.5H34V77C34 80.3 36.7 83 40 83H60C63.3 83 66 80.3 66 77V43.5H70.5C74.4 43.5 76.5 39 74 36L52.5 10H78C84.6 10 90 15.4 90 22V56C90 78.1 72.1 94 50 94C27.9 94 10 78.1 10 56V22C10 15.4 15.4 10 22 10Z"
+                                fill="#F6E618"/>
+                            <path d="M50 22C43.5 22 39.5 25.2 39 30.5L38.2 40.5L35.2 43.2C34.6 43.7 35 44.6 35.8 44.6H38.2L38.6 73.5C38.8 77.2 41.2 79.2 45 79.5H55C58.8 79.2 61.2 77.2 61.4 73.5L61.8 44.6H64.2C65 44.6 65.4 43.7 64.8 43.2L61.8 40.5L61 30.5C60.5 25.2 56.5 22 50 22Z" fill="#FFFFFF"/>
+                            <path d="M41.5 38.5C44.2 36.8 55.8 36.8 58.5 38.5L57.2 46.2C54.5 45.2 45.5 45.2 42.8 46.2L41.5 38.5Z" fill="#E60000"/>
+                            <rect x="44.2" y="51.5" width="11.6" height="6.8" rx="1.6" fill="#E60000"/>
+                            <path d="M43.2 72.5C46 73.6 54 73.6 56.8 72.5L55.8 76.2C53.2 77 46.8 77 44.2 76.2L43.2 72.5Z" fill="#E60000"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-center sm:justify-start gap-2.5 mb-1.5">
+                            <span class="text-xl font-black text-white tracking-tight">MOSTAFA-REZK</span>
+                            <span class="text-xs font-extrabold px-2 py-0.5 rounded bg-[#f6e618] text-[#0f1115]">U-DRIVE</span>
+                        </div>
+                        <p data-i18n="footerSummary" class="text-sm text-zinc-400 leading-relaxed">
+                            Learn to drive easily. Calm, practical automatic and manual driving instruction tailored for beginners, women, expats, and license exam candidates.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Clickable Google Maps Location Block (Replaces Footer Contact Buttons) -->
+                <a href="https://maps.app.goo.gl/HDnygiMxx8YpAEs86"
+                   target="_blank" rel="noopener noreferrer"
+                   aria-label="Open location on Google Maps"
+                   class="group flex items-center gap-4 px-5 py-4 rounded-2xl bg-[#161920] hover:bg-zinc-800/90 border border-zinc-800 hover:border-[#f6e618] transition-all max-w-md w-full md:w-auto shadow-lg">
+                    <!-- Custom Red/Yellow Location Pin Logo -->
+                    <div class="w-12 h-12 rounded-xl bg-[#e60000] border border-[#f6e618]/50 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform shadow-md shadow-red-600/25">
+                        <svg class="w-7 h-7 text-[#f6e618]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                        </svg>
+                    </div>
+                    <div class="text-start">
+                        <div class="flex items-center gap-2">
+                            <span data-i18n="footerLocationLabel" class="text-xs font-extrabold uppercase tracking-wider text-[#f6e618]">
+                                Location • Google Maps
+                            </span>
+                            <span class="text-xs text-[#f6e618] group-hover:translate-x-0.5 transition-transform">↗</span>
+                        </div>
+                        <p data-i18n="footerAddressText" class="text-sm font-bold text-white leading-snug mt-0.5 group-hover:text-[#f6e618] transition-colors">
+                            13th District, 50 HUB Mall, Zahraa El Maadi, Cairo
+                        </p>
+                    </div>
+                </a>
+            </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-3">
+                <p data-i18n="copyright">© 2026 U-DRIVE • Mostafa-Rezk Driving Academy. All rights reserved.</p>
+                <p data-i18n="footerTagline">Learn to drive easily • اتعلم السواقة بسهولة</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         JAVASCRIPT: BILINGUAL ENGINE (EN / AR) & WHATSAPP ROUTING
+    ====================================================================== -->
+    <script>
+        (function () {
+            const WHATSAPP_NUMBER = '201559994530';
+            let currentLang = 'en';
+
+            // Complete Bilingual Dictionary (No prices, no dates, no specific districts)
+            const translations = {
+                en: {
+                    langBtn: 'عربي',
+                    tagline: 'Learn to drive easily',
+                    navWhy: 'Why U-DRIVE',
+                    navPrograms: 'Programs',
+                    navReviews: 'Google Reviews',
+                    navInquiry: 'Quick Inquiry',
+                    navBook: 'WhatsApp',
+                    heroBadge: 'MOSTAFA-REZK • U-DRIVE ACADEMY',
+                    heroTitle: 'Learn to Drive Easily & Confidently',
+                    heroSubtitle: 'Calm, step-by-step automatic and manual driving lessons tailored for complete beginners, women, and expats — including full practical preparation for your driving license exam.',
+                    heroCtaWhatsapp: 'Book via WhatsApp',
+                    heroCtaCall: 'Call 01559994530',
+                    stat1Title: 'Automatic & Manual',
+                    stat1Sub: 'Dual-Control Cars',
+                    stat2Title: 'Stress-Free',
+                    stat2Sub: 'Patient Coaching',
+                    stat3Title: 'Test Ready',
+                    stat3Sub: 'License Exam Prep',
+                    cardBadge: '1-on-1 Practical Training',
+                    cockpitItem1: 'Overcome fear of traffic & highway driving',
+                    cockpitItem2: 'Master parking, U-turns, & lane discipline',
+                    cockpitItem3: 'Bilingual instruction (English & Arabic)',
+                    whyTag: 'THE U-DRIVE DIFFERENCE',
+                    whyTitle: 'Why Learn With Captain Mostafa-Rezk?',
+                    whySubtitle: 'A structured, supportive approach built around real-world safety, calmness behind the wheel, and steady progress at your own pace.',
+                    feat1Title: 'Calm & Patient Instruction',
+                    feat1Desc: 'Zero shouting or pressure. Clear, reassuring guidance designed to build natural confidence from your very first minute.',
+                    feat2Title: 'Automatic & Manual Cars',
+                    feat2Desc: 'Modern, well-maintained training vehicles equipped with dual safety controls for complete peace of mind on every road.',
+                    feat3Title: 'Beginners, Women & Expats',
+                    feat3Desc: 'Dedicated, respectful coaching tailored for first-time drivers, women seeking comfortable training, and international expats.',
+                    feat4Title: 'License Test Preparation',
+                    feat4Desc: 'Focused training on cones, reverse parking, S-curves, and official driving exam maneuvers so you pass with confidence.',
+                    progTag: 'TAILORED TRAINING TRACKS',
+                    progTitle: 'Driving Programs',
+                    progSubtitle: 'Choose the training path that matches your experience level. Reach out directly on WhatsApp to discuss details and get started.',
+                    p1Badge: 'For Absolute Beginners',
+                    p1Title: 'Starter Confidence Program',
+                    p1Desc: 'Ideal if you have never sat behind the wheel before. Learn vehicle controls, smooth acceleration, braking, mirror awareness, and calm residential street driving.',
+                    p1Point1: 'Step-by-step vehicle orientation & posture',
+                    p1Point2: 'Steering control, turns, & safe braking',
+                    p1Point3: 'Gradual transition to real road traffic',
+                    p2Badge: 'Smooth Automatic',
+                    p2Title: 'Automatic Mastery Course',
+                    p2Desc: 'Focus 100% on road awareness, defensive driving, lane changes, roundabouts, and parking in a modern automatic dual-control vehicle.',
+                    p2Point1: 'City traffic navigation & defensive habits',
+                    p2Point2: 'Parallel, perpendicular, & tight-space parking',
+                    p2Point3: 'Highway merging & speed management',
+                    p3Badge: 'Stick-Shift Mastery',
+                    p3Title: 'Manual Control & Shifting Course',
+                    p3Desc: 'Master clutch balance, smooth gear transitions, hill starts without rolling back, and complete mechanical control in any traffic condition.',
+                    p3Point1: 'Clutch bite-point control without stalling',
+                    p3Point2: 'Smooth upshifting, downshifting, & engine braking',
+                    p3Point3: 'Incline starts & stop-and-go traffic control',
+                    p4Badge: 'Exam & Confidence Boost',
+                    p4Title: 'License Test Prep & Refresher Sessions',
+                    p4Desc: 'Designed for drivers preparing for their official license exam or returning to the road after a long break who want sharp reflexes and calm control.',
+                    p4Point1: 'Cones, S-track, & reverse exam drills',
+                    p4Point2: 'Overcoming anxiety after a break from driving',
+                    p4Point3: 'Available in Automatic or Manual',
+                    inquireWhatsapp: 'Inquire on WhatsApp',
+                    revTag: 'VERIFIED GOOGLE MAPS REVIEWS',
+                    revTitle: 'What Our Trainees Say on Google',
+                    revSubtitle: 'Real feedback from trainees who conquered road anxiety and mastered driving with Captain Mostafa Rezk.',
+                    revCountText: 'Based on 243 Google Reviews ↗',
+                    revRole1: 'Google Maps Reviewer',
+                    revText1: '"I had extreme fear of driving for years, and Captain Mostafa completely changed that from the very first session. His patience, calm voice, and clear step-by-step instructions made me drive confidently in real traffic."',
+                    revRole2: 'Google Maps Reviewer',
+                    revText2: '"Truly the \'Mostafa effect\'! Zero shouting, super respectful, and explains every detail about parking, lanes, and highway merging in a way that sticks immediately. Passed my driving test easily."',
+                    revRole3: 'Google Maps Reviewer',
+                    revText3: '"Best driving academy experience! I started from absolute zero and within a few sessions I was driving on main roads and parking smoothly. Highly recommended for anyone looking for calm, professional training."',
+                    revViewAll: 'View all 243 reviews on Google Maps',
+                    formTag: 'START YOUR JOURNEY',
+                    formTitle: 'Quick WhatsApp Inquiry',
+                    formSubtitle: 'Enter your details below and send your inquiry directly to Captain Mostafa-Rezk on WhatsApp.',
+                    labelName: 'Your Name',
+                    namePlaceholder: 'Enter your full name',
+                    labelExperience: 'Experience Level',
+                    expBeginner: 'Beginner (Starting from zero)',
+                    expRefresher: 'Needs Refresher (Want more confidence)',
+                    expTestPrep: 'Test Prep (Preparing for license exam)',
+                    btnSendWhatsapp: 'Send Inquiry via WhatsApp',
+                    footerSummary: 'Learn to drive easily. Calm, practical automatic and manual driving instruction tailored for beginners, women, expats, and license exam candidates.',
+                    footerLocationLabel: 'Location • Open in Google Maps',
+                    footerAddressText: '13th District, 50 HUB Mall, Zahraa El Maadi, Cairo',
+                    copyright: '© 2026 U-DRIVE • Mostafa-Rezk Driving Academy. All rights reserved.',
+                    footerTagline: 'Learn to drive easily • اتعلم السواقة بسهولة',
+                    validationError: 'Please enter your name so we can personalize your WhatsApp message.'
+                },
+                ar: {
+                    langBtn: 'EN',
+                    tagline: 'اتعلم السواقة بسهولة',
+                    navWhy: 'لماذا U-DRIVE',
+                    navPrograms: 'البرامج التدريبية',
+                    navReviews: 'تقييمات جوجل',
+                    navInquiry: 'استفسار سريع',
+                    navBook: 'واتساب',
+                    heroBadge: 'مصطفى رزق • أكاديمية U-DRIVE لتعليم القيادة',
+                    heroTitle: 'اتعلم السواقة بسهولة وثقة تامة',
+                    heroSubtitle: 'تدريب عملي هادئ خطوة بخطوة على السيارات الأوتوماتيك والمانيوال، مصمم خصيصاً للمبتدئين والسيدات والمغتربين — مع تجهيز كامل لاختبار رخصة القيادة.',
+                    heroCtaWhatsapp: 'احجز عبر واتساب',
+                    heroCtaCall: 'اتصل 01559994530',
+                    stat1Title: 'أوتوماتيك ومانيوال',
+                    stat1Sub: 'سيارات مجهزة بتحكم مزدوج',
+                    stat2Title: 'بدون توتر',
+                    stat2Sub: 'تدريب هادئ وصبور',
+                    stat3Title: 'جاهز للاختبار',
+                    stat3Sub: 'تأهيل لاختبار الرخصة',
+                    cardBadge: 'تدريب عملي فردي 1-لـ-1',
+                    cockpitItem1: 'تغلب على رهبة الطريق والزحام والطرق السريعة',
+                    cockpitItem2: 'إتقان الركن والملفات والالتزام بالحارة المرورية',
+                    cockpitItem3: 'شرح وتدريب باللغتين العربية والإنجليزية',
+                    whyTag: 'ما يميز U-DRIVE',
+                    whyTitle: 'لماذا تتعلم القيادة مع كابتن مصطفى رزق؟',
+                    whySubtitle: 'منهج تدريبي عملي يركز على الأمان والهدوء خلف عجلة القيادة والتقدم بثبات حسب مستواك.',
+                    feat1Title: 'تدريب هادئ وصبور',
+                    feat1Desc: 'بدون عصبية أو توتر. توجيه واضح ومطمئن يبني ثقتك بنفسك منذ الدقيقة الأولى خلف عجلة القيادة.',
+                    feat2Title: 'سيارات أوتوماتيك ومانيوال',
+                    feat2Desc: 'سيارات تدريب حديثة ومجهزة بدواسات تحكم إضافية للأمان التام على جميع الطرق.',
+                    feat3Title: 'للمبتدئين والسيدات والمغتربين',
+                    feat3Desc: 'برامج مخصصة بأسلوب راقٍ ومحترم يناسب المبتدئين تماماً، السيدات، والمقيمين الأجانب.',
+                    feat4Title: 'التأهيل لاختبار الرخصة',
+                    feat4Desc: 'تدريب عملي مكثف على الأقماع والرجوع للخلف والمناورات المطلوبة لاجتياز اختبار المرور بنجاح.',
+                    progTag: 'مسارات تدريبية متكاملة',
+                    progTitle: 'برامج التدريب',
+                    progSubtitle: 'اختر البرنامج المناسب لمستواك، وتواصل معنا مباشرة عبر واتساب لمعرفة التفاصيل والبدء فوراً.',
+                    p1Badge: 'للمبتدئين من الصفر',
+                    p1Title: 'برنامج الثقة للمبتدئين',
+                    p1Desc: 'مثالي إذا لم تجلس خلف عجلة القيادة من قبل. تعلم أساسيات التحكم، الانطلاق والتوقف بسلاسة، استخدام المرايا، والقيادة الهادئة.',
+                    p1Point1: 'التعرف الكامل على السيارة وضبط الجلسة والمرايا',
+                    p1Point2: 'التحكم في الدريكسيون والملفات والفرامل بأمان',
+                    p1Point3: 'التدرج الآمن للقيادة وسط حركة المرور',
+                    p2Badge: 'قيادة أوتوماتيك سلسة',
+                    p2Title: 'دورة إتقان القيادة الأوتوماتيك',
+                    p2Desc: 'ركز بالكامل على قراءة الطريق والقيادة الوقائية وتغيير الحارات والدورانات والركن بسيارة أوتوماتيك حديثة.',
+                    p2Point1: 'التعامل الذكي مع الزحام والقيادة الوقائية',
+                    p2Point2: 'إتقان الركن الموازي والعمودي وفي الأماكن الضيقة',
+                    p2Point3: 'الدخول للطرق السريعة والتحكم في السرعات',
+                    p3Badge: 'إتقان ناقل الحركة اليدوي',
+                    p3Title: 'دورة التحكم والقيادة المانيوال',
+                    p3Desc: 'أتقن نقطة توازن الدبرياج، نقل الغيارات بسلاسة، والانطلاق على المطالع بدون رجوع للخلف في مختلف ظروف الطريق.',
+                    p3Point1: 'التحكم الدقيق في الدبرياج ومنع توقف المحرك',
+                    p3Point2: 'نقل السرعات بسلاسة والتهدئة بالمحرك',
+                    p3Point3: 'الانطلاق على الكباري والمطالع والزحام',
+                    p4Badge: 'تأهيل الرخصة وتنشيط القيادة',
+                    p4Title: 'تجهيز اختبار الرخصة وجلسات التنشيط',
+                    p4Desc: 'مصممة للمتقدمين لاختبار رخصة القيادة أو العائدين للقيادة بعد انقطاع طويل لاستعادة الثقة وردود الفعل السريعة.',
+                    p4Point1: 'تدريبات الأقماع وحرف S والرجوع للخلف للاختبار',
+                    p4Point2: 'كسر حاجز الخوف بعد الانقطاع عن القيادة',
+                    p4Point3: 'متاح للسيارات الأوتوماتيك أو المانيوال',
+                    inquireWhatsapp: 'استفسر عبر واتساب',
+                    revTag: 'تقييمات حقيقية على خرائط جوجل',
+                    revTitle: 'آراء المتدربين على Google Maps',
+                    revSubtitle: 'تجارب حقيقية لمتدربين تغلبوا على رهبة الطريق وأتقنوا القيادة مع كابتن مصطفى رزق.',
+                    revCountText: 'بناءً على 243 تقييم على جوجل ↗',
+                    revRole1: 'تقييم موثق على خرائط جوجل',
+                    revText1: '"كان عندي خوف شديد من السواقة لسنين، وكابتن مصطفى غيّر ده تماماً من أول حصة. صبره وهدوءه وشرحه الواضح خطوة بخطوة خلاني أسوق بثقة وسط الزحمة."',
+                    revRole2: 'تقييم موثق على خرائط جوجل',
+                    revText2: '"بجد تأثير كابتن مصطفى يفرق! مفيش أي عصبية، قمة الاحترام، وبيشرح كل تفصيلة في الركن والحارات والدخول للطرق السريعة بطريقة سهلة تثبت في دماغك فوراً."',
+                    revRole3: 'تقييم موثق على خرائط جوجل',
+                    revText3: '"أفضل تجربة لتعليم القيادة! بدأت من الصفر تماماً وخلال حصص قليلة بقيت بسوق على الطرق الرئيسية وبركن بسلاسة. أنصح بيه أي حد بيدور على تدريب هادئ ومحترف."',
+                    revViewAll: 'عرض جميع الـ 243 تقييم على خرائط جوجل',
+                    formTag: 'ابدأ رحلتك الآن',
+                    formTitle: 'استفسار سريع عبر واتساب',
+                    formSubtitle: 'اكتب بياناتك بالأسفل وأرسل رسالتك مباشرة إلى كابتن مصطفى رزق على واتساب.',
+                    labelName: 'الاسم',
+                    namePlaceholder: 'اكتب اسمك بالكامل',
+                    labelExperience: 'مستوى الخبرة الحالي',
+                    expBeginner: 'مبتدئ (أبدأ من الصفر)',
+                    expRefresher: 'تنشيط قيادة (أحتاج لزيادة الثقة)',
+                    expTestPrep: 'تجهيز اختبار الرخصة',
+                    btnSendWhatsapp: 'إرسال الاستفسار عبر واتساب',
+                    footerSummary: 'اتعلم السواقة بسهولة. تدريب عملي هادئ على السيارات الأوتوماتيك والمانيوال للمبتدئين والسيدات والمغتربين وتأهيل اختبار الرخصة.',
+                    footerLocationLabel: 'العنوان • اضغط للفتح على خرائط جوجل',
+                    footerAddressText: 'الشطر الثالث عشر، مول 50 HUB، زهراء المعادي، القاهرة',
+                    copyright: '© 2026 U-DRIVE • أكاديمية مصطفى رزق لتعليم القيادة. جميع الحقوق محفوظة.',
+                    footerTagline: 'اتعلم السواقة بسهولة • Learn to drive easily',
+                    validationError: 'يرجى إدخال الاسم لإرسال استفسارك بشكل منظم عبر واتساب.'
+                }
+            };
+
+            function buildWhatsappUrl(message) {
+                return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+            }
+
+            function updateAllLinksForLanguage(lang) {
+                const isAr = lang === 'ar';
+
+                // Update static WhatsApp CTAs
+                const generalMsg = isAr
+                    ? 'أهلاً كابتن مصطفى، أرغب في الاستفسار عن برامج تعليم القيادة مع U-DRIVE.'
+                    : 'Hello Captain Mostafa, I would like to inquire about driving lessons with U-DRIVE.';
+
+                const heroMsg = isAr
+                    ? 'أهلاً كابتن مصطفى، أرغب في حجز حصص تعليم قيادة مع U-DRIVE.'
+                    : 'Hello Captain Mostafa, I want to book driving lessons with U-DRIVE.';
+
+                document.getElementById('navWhatsappBtn').href = buildWhatsappUrl(generalMsg);
+                document.getElementById('heroWhatsappBtn').href = buildWhatsappUrl(heroMsg);
+
+                // Update Program Cards WhatsApp Links
+                const programNamesAr = {
+                    'Starter Confidence Program': 'برنامج الثقة للمبتدئين',
+                    'Automatic Mastery Course': 'دورة إتقان القيادة الأوتوماتيك',
+                    'Manual Control & Shifting Course': 'دورة التحكم والقيادة المانيوال',
+                    'License Test Prep & Refresher Sessions': 'تجهيز اختبار الرخصة وجلسات التنشيط'
+                };
+
+                document.querySelectorAll('[data-program-wa]').forEach(btn => {
+                    const progEn = btn.getAttribute('data-program-wa');
+                    const msg = isAr
+                        ? `أهلاً كابتن مصطفى، أرغب في الاستفسار عن (${programNamesAr[progEn] || progEn}) في U-DRIVE.`
+                        : `Hello Captain Mostafa, I would like to inquire about the ${progEn} at U-DRIVE.`;
+                    btn.href = buildWhatsappUrl(msg);
+                });
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const dict = translations[lang];
+                const htmlEl = document.documentElement;
+
+                htmlEl.setAttribute('lang', lang);
+                htmlEl.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+
+                // Update toggle button label
+                document.getElementById('langLabel').textContent = dict.langBtn;
+
+                // Update all text elements
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                // Update input placeholder
+                const nameInput = document.getElementById('studentName');
+                if (nameInput) {
+                    nameInput.placeholder = dict.namePlaceholder;
+                }
+
+                // Update WhatsApp prefilled URLs
+                updateAllLinksForLanguage(lang);
+            }
+
+            // Language Switcher Event
+            document.getElementById('langToggle').addEventListener('click', () => {
+                const nextLang = currentLang === 'en' ? 'ar' : 'en';
+                applyLanguage(nextLang);
+            });
+
+            // Quick Inquiry Form -> WhatsApp Redirect (No dates, no prices)
+            const inquiryForm = document.getElementById('whatsappInquiryForm');
+            const formNotice = document.getElementById('formNotice');
+
+            inquiryForm.addEventListener('submit', function (e) {
+                e.preventDefault();
+                formNotice.classList.add('hidden');
+
+                const nameVal = document.getElementById('studentName').value.trim();
+                const experienceVal = document.getElementById('experienceLevel').value;
+
+                if (!nameVal) {
+                    formNotice.textContent = translations[currentLang].validationError;
+                    formNotice.classList.remove('hidden');
+                    document.getElementById('studentName').focus();
+                    return;
+                }
+
+                let formattedMessage = '';
+                if (currentLang === 'ar') {
+                    const expMapAr = {
+                        'Beginner': 'مبتدئ (من الصفر)',
+                        'Needs Refresher': 'تنشيط قيادة',
+                        'Test Prep': 'تجهيز اختبار الرخصة'
+                    };
+                    formattedMessage =
+                        `أهلاً كابتن مصطفى (U-DRIVE)، أرغب في الاستفسار عن التدريب:\n` +
+                        `• الاسم: ${nameVal}\n` +
+                        `• المستوى: ${expMapAr[experienceVal] || experienceVal}`;
+                } else {
+                    formattedMessage =
+                        `Hello Captain Mostafa (U-DRIVE), I would like to inquire about driving lessons:\n` +
+                        `• Name: ${nameVal}\n` +
+                        `• Experience Level: ${experienceVal}`;
+                }
+
+                const waUrl = buildWhatsappUrl(formattedMessage);
+                window.open(waUrl, '_blank', 'noopener,noreferrer');
+            });
+
+            // Initialize default language
+            applyLanguage('en');
+        })();
+    </script>
+</body>
+</html>
